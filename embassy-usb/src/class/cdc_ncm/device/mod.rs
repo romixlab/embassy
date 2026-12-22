@@ -255,6 +255,19 @@ impl<'d> Handler for Control<'d> {
     }
 }
 
+/// `bInterval` of the notification endpoint, for a bulk `max_packet_size`.
+///
+/// At full speed it is a number of frames, up to 255. At high speed it is an exponent from 1 to 16: the endpoint is
+/// polled every `2^(bInterval - 1)` microframes of 125 us (USB 2.0, table 9-13).
+const fn notification_interval(max_packet_size: u16) -> u8 {
+    const FULL_SPEED_MAX_BULK: u16 = 64;
+    if max_packet_size > FULL_SPEED_MAX_BULK {
+        9 // 32 ms
+    } else {
+        255 // ms
+    }
+}
+
 /// CDC-NCM class
 pub struct CdcNcmClass<'d, D: Driver<'d>> {
     _comm_if: InterfaceNumber,
@@ -329,7 +342,7 @@ impl<'d, D: Driver<'d>> CdcNcmClass<'d, D> {
             ],
         );
 
-        let comm_ep = alt.endpoint_interrupt_in(None, 8, 255);
+        let comm_ep = alt.endpoint_interrupt_in(None, 8, notification_interval(max_packet_size));
 
         // Data interface
         let mut iface = func.interface();
