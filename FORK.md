@@ -12,6 +12,7 @@ Our fork of [embassy-rs/embassy](https://github.com/embassy-rs/embassy): upstrea
 
 | Branch | What | Upstream |
 |---|---|---|
+| `s/22dec2026-b135-net` | usb: CDC-NCM's notification endpoint has a legal `bInterval` at high speed (B135) | not offered |
 | `t/dma-ring-copy` | stm32/dma: the ring buffer copies out in up to two runs, no division per element (the header UART of Donguru at 5.8 Mbaud on the M0+) | not offered |
 | `t/h7-fracn` | stm32/rcc h7: `Pll::fracn` on every STM32H7, VCO in integers (B135) | not offered |
 | `t/tim-psc-round` | stm32/time-driver: TIM prescaler rounded to the nearest tick (a fractional PLL ran embassy-time 0.39 % fast) | not offered |
